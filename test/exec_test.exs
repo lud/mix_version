@@ -14,7 +14,7 @@ defmodule MixVersion.ExecTest do
     minor: false,
     patch: false,
     new_version: nil,
-    commit_msg: "new version %s",
+    commit_msg: "chore(release): new version %s",
     annotation: "new version %s",
     tag_prefix: "v",
     tag_current: false,
@@ -55,7 +55,7 @@ defmodule MixVersion.ExecTest do
     assert "0.1.1" == token.next_vsn
     assert Subapp.read!(dir, "mix.exs") =~ ~s(version: "0.1.1")
     assert "v0.1.1" in Subapp.tags(dir)
-    assert "new version 0.1.1" == hd(Subapp.log_subjects(dir))
+    assert "chore(release): new version 0.1.1" == hd(Subapp.log_subjects(dir))
     assert [] == Subapp.status(dir)
   end
 
@@ -237,7 +237,7 @@ defmodule MixVersion.ExecTest do
 
     assert "0.1.0" == token.next_vsn
     assert "v0.1.0" in Subapp.tags(dir)
-    assert "new version 0.1.0" == hd(Subapp.log_subjects(dir))
+    assert "chore(release): new version 0.1.0" == hd(Subapp.log_subjects(dir))
   end
 
   test "the tag annotation can be read from a file" do

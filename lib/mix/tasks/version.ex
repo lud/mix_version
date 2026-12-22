@@ -12,7 +12,7 @@ defmodule Mix.Tasks.Version do
                   |> String.split("<!-- doc-end -->")
                   |> hd()
 
-  @default_commit_msg "new version %s"
+  @default_commit_msg "chore(release): new version %s"
   @default_annotation "new version %s"
   @default_tag_prefix "v"
 

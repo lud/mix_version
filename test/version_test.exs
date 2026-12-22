@@ -9,7 +9,7 @@ defmodule MixVersion.VersionTest do
 
     assert Subapp.read!(dir, "mix.exs") =~ ~s(version: "0.1.1")
     assert "v0.1.1" in Subapp.tags(dir)
-    assert "new version 0.1.1" == hd(Subapp.log_subjects(dir))
+    assert "chore(release): new version 0.1.1" == hd(Subapp.log_subjects(dir))
     assert [] == Subapp.status(dir)
   end
 
@@ -185,7 +185,7 @@ defmodule MixVersion.VersionTest do
              Subapp.mix_version(dir, ["-p", "--confirm", "-F", path], input: "y\n")
 
     assert output =~ "Tag name:        v0.1.1\n"
-    assert output =~ "Commit message:  new version 0.1.1\n"
+    assert output =~ "Commit message:  chore(release): new version 0.1.1\n"
     assert output =~ "Tag annotation:  Release 0.1.1\n\n                 ## Features\n"
     assert "v0.1.1" in Subapp.tags(dir)
   end

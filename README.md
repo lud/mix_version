@@ -89,7 +89,7 @@ end
 defp versioning do
   [
     annotation: "new version %s",
-    commit_msg: "new version %s",
+    commit_msg: "chore(release): new version %s",
     tag_prefix: "v"
   ]
 end
